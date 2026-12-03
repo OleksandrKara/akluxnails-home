@@ -129,7 +129,14 @@ export default async function ServicePage({ config }: { config: ServicePageConfi
             </div>
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={config.heroImage} alt={config.heroAlt} className="w-full rounded-[var(--radius-lg)] object-cover" />
+          <img
+            src={config.heroImage}
+            alt={config.heroAlt}
+            width={750}
+            height={1000}
+            fetchPriority="high"
+            className="aspect-[3/4] h-auto w-full rounded-[var(--radius-lg)] object-cover"
+          />
         </div>
 
         {items.length > 0 && (

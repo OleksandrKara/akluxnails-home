@@ -28,6 +28,7 @@ export interface ServicePageConfig {
   intro: string[];
   included: string[];
   goodToKnow: string[];
+  /** Portrait 3:4 photo: ServicePage reserves that box before the file loads. */
   heroImage: string;
   heroAlt: string;
   gallery: { src: string; alt: string }[];
