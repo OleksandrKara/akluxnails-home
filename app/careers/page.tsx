@@ -23,6 +23,11 @@ const applyHref = `mailto:${CAREERS.email}?subject=Russian%20manicure%20artist%2
 
 export const revalidate = 86400;
 
+/** The salon hires all the time: the posting is valid for 60 days from each (daily) refresh of the page. */
+function postingValidThrough(): string {
+  return new Date(Date.now() + 60 * 24 * 3600 * 1000).toISOString();
+}
+
 export default function Page() {
   const address = {
     "@type": "PostalAddress",
@@ -38,8 +43,7 @@ export default function Page() {
     title: "Russian Manicure Artist (W-2)",
     description: `<p>${CAREERS.intro.join("</p><p>")}</p><p>Requirements:</p><ul>${CAREERS.lookFor.map((l) => `<li>${l}</li>`).join("")}</ul><p>What the salon provides:</p><ul>${CAREERS.provided.map((l) => `<li>${l}</li>`).join("")}</ul>`,
     datePosted: "2026-11-22",
-    // The salon hires all the time: the posting stays valid for 60 days from each page refresh (see revalidate below).
-    validThrough: new Date(Date.now() + 60 * 24 * 3600 * 1000).toISOString(),
+    validThrough: postingValidThrough(),
     employmentType: "FULL_TIME",
     industry: "Beauty and personal care",
     occupationalCategory: "39-5092 Manicurists and Pedicurists",
