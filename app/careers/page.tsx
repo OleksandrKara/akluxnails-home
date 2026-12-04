@@ -21,6 +21,8 @@ const buttonClass =
   "inline-block rounded-[var(--radius-pill)] bg-[var(--color-accent)] px-6 py-3 text-sm font-medium text-white hover:bg-[var(--color-accent-hover)]";
 const applyHref = `mailto:${CAREERS.email}?subject=Russian%20manicure%20artist%20application`;
 
+export const revalidate = 86400;
+
 export default function Page() {
   const address = {
     "@type": "PostalAddress",
@@ -36,6 +38,9 @@ export default function Page() {
     title: "Russian Manicure Artist (W-2)",
     description: `<p>${CAREERS.intro.join("</p><p>")}</p><p>Requirements:</p><ul>${CAREERS.lookFor.map((l) => `<li>${l}</li>`).join("")}</ul><p>What the salon provides:</p><ul>${CAREERS.provided.map((l) => `<li>${l}</li>`).join("")}</ul>`,
     datePosted: "2026-11-22",
+    // The salon hires all the time: the posting stays valid for 60 days from each page refresh (see revalidate below).
+    validThrough: new Date(Date.now() + 60 * 24 * 3600 * 1000).toISOString(),
+    employmentType: "FULL_TIME",
     industry: "Beauty and personal care",
     occupationalCategory: "39-5092 Manicurists and Pedicurists",
     hiringOrganization: { "@type": "Organization", name: LOCATION.name, sameAs: SITE_URL, logo: `${SITE_URL}/icon.png` },
@@ -43,7 +48,7 @@ export default function Page() {
     baseSalary: {
       "@type": "MonetaryAmount",
       currency: "USD",
-      value: { "@type": "QuantitativeValue", minValue: CAREERS.startWageNumber, unitText: "HOUR" },
+      value: { "@type": "QuantitativeValue", value: CAREERS.startWageNumber, unitText: "HOUR" },
     },
     jobBenefits: "Overtime under California law, individual KPI bonuses, 100% of tips, paid team trainings, uniform, materials and tools provided, clients and marketing provided, company parties, path to teaching.",
     qualifications: "Valid California manicurist license. Russian manicure skills (dry e-file and combined technique).",
