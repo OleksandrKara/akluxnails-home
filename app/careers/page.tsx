@@ -44,7 +44,7 @@ export default function Page() {
     description: `<p>${CAREERS.intro.join("</p><p>")}</p><p>Requirements:</p><ul>${CAREERS.lookFor.map((l) => `<li>${l}</li>`).join("")}</ul><p>What the salon provides:</p><ul>${CAREERS.provided.map((l) => `<li>${l}</li>`).join("")}</ul>`,
     datePosted: "2026-11-22",
     validThrough: postingValidThrough(),
-    employmentType: "FULL_TIME",
+    employmentType: ["FULL_TIME", "PART_TIME"],
     industry: "Beauty and personal care",
     occupationalCategory: "39-5092 Manicurists and Pedicurists",
     hiringOrganization: { "@type": "Organization", name: LOCATION.name, sameAs: SITE_URL, logo: `${SITE_URL}/icon.png` },
