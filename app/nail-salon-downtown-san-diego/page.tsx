@@ -5,6 +5,7 @@ import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import BookNowButton from "@/components/BookNowButton";
 import { getCuratedMenu, type CatalogServiceItem } from "@/lib/square/catalog";
 import { FOUR_HANDS_REQUEST_ITEM_NAME } from "@/lib/services-config";
+import { SERVICE_PAGES } from "@/lib/servicePages";
 import {
   BUSINESS_HOURS,
   BUSINESS_NAME,
@@ -39,6 +40,13 @@ const SERVICE_LINKS: Record<string, string> = {
 
 const WHY = [0, 1, 2, 4, 9].map((i) => V4_WHY_CHOOSE_US[i]);
 const QUOTES = REVIEWS.filter((r) => r.text.length > 60).slice(0, 3);
+
+// Real studio photos, reused (with their alt texts) from the service pages; each links to its page.
+const WORK = [
+  { slug: "gel-manicure", pick: [0, 2] },
+  { slug: "gel-nail-extensions", pick: [1, 2] },
+  { slug: "russian-pedicure", pick: [0, 1] },
+].flatMap(({ slug, pick }) => pick.map((i) => ({ href: `/${slug}`, ...SERVICE_PAGES[slug].gallery[i] })));
 
 const FAQ = [
   {
@@ -150,6 +158,20 @@ export default async function NailSalonDowntownPage() {
             </p>
           </section>
         )}
+
+        <section className="mt-12">
+          <h2 className="text-2xl text-[var(--color-ink)]" style={heading}>
+            Our work
+          </h2>
+          <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+            {WORK.map((w) => (
+              <Link key={w.src} href={w.href}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={w.src} alt={w.alt} loading="lazy" decoding="async" className="aspect-square w-full rounded-lg object-cover" />
+              </Link>
+            ))}
+          </div>
+        </section>
 
         <section className="mt-12">
           <h2 className="text-2xl text-[var(--color-ink)]" style={heading}>
