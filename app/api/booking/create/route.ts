@@ -113,7 +113,7 @@ export async function POST(request: NextRequest) {
   // client or the same network address) is still booked, but without the promo, and the client is told.
   let promoApplied = promoValid;
   let promoSkipped = false;
-  if (promoValid && wirePromo!.code !== "VIP10") {
+  if (promoValid) {
     try {
       const ip = (await deriveClientContext()).ipAddress;
       if ((await customerHasPromoOnDay(customerId, wireSlot.startAt)) || ipAlreadyUsedPromo(ip, wireSlot.startAt)) {
