@@ -12,6 +12,8 @@ import { getDefaultLandingPageId } from "@/lib/variant";
 import { verifyRebookingPromoSignature } from "@/lib/rebookingPromo";
 import { enrollRebookingPromo } from "@/lib/rebookingPromoEnroll";
 import { vipLatestStartMs } from "@/lib/promoDisplay";
+import { customerHasPromoOnDay, ipAlreadyUsedPromo, rememberPromoIp } from "@/lib/promoVisitDay";
+import { deriveClientContext } from "@/lib/requestContext";
 
 interface WireSegment {
   teamMemberId: string;
@@ -107,6 +109,23 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  // The discount comes off once per visit day. A second appointment on the same day (from the same
+  // client or the same network address) is still booked, but without the promo, and the client is told.
+  let promoApplied = promoValid;
+  let promoSkipped = false;
+  if (promoValid && wirePromo!.code !== "VIP10") {
+    try {
+      const ip = (await deriveClientContext()).ipAddress;
+      if ((await customerHasPromoOnDay(customerId, wireSlot.startAt)) || ipAlreadyUsedPromo(ip, wireSlot.startAt)) {
+        promoApplied = false;
+        promoSkipped = true;
+      }
+    } catch (err) {
+      // The guard is best-effort: a Square hiccup must not stop a real booking.
+      console.warn("Promo visit-day check failed", err);
+    }
+  }
+
   try {
     let bookingId: string;
     let bookingStatus: string;
@@ -148,14 +167,19 @@ export async function POST(request: NextRequest) {
         },
         addOnVariationIds,
         customerNote,
-        sellerNote: promoValid ? REBOOKING_PROMO_SELLER_NOTES[wirePromo!.code] : undefined,
+        sellerNote: promoApplied
+          ? REBOOKING_PROMO_SELLER_NOTES[wirePromo!.code]
+          : promoSkipped
+            ? "Promo NOT applied: this client already has the discount on another appointment the same day (once per visit day). Do not add a discount at checkout."
+            : undefined,
       });
       bookingId = created.bookingId;
       bookingStatus = created.status ?? "ACCEPTED";
       bookingPriceCents = await computeBookingPriceCents(wireSlot.segments, addOnVariationIds);
       bookingArtistName = technicianName;
 
-      if (promoValid) {
+      if (promoApplied) {
+        rememberPromoIp((await deriveClientContext()).ipAddress, wireSlot.startAt);
         // Best-effort, doesn't block booking success either way — see design.md D7/D8.
         await enrollRebookingPromo({
           squareCustomerId: customerId,
@@ -201,7 +225,7 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    return NextResponse.json({ bookingId, technicianName });
+    return NextResponse.json({ bookingId, technicianName, promoSkipped });
   } catch (err) {
     console.error("Failed to create booking", err);
     return NextResponse.json({ error: "Failed to create booking" }, { status: 502 });

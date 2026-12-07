@@ -191,9 +191,9 @@ export default function DetailsStep({ flow }: { flow: BookingFlow }) {
         }),
       });
       if (!bookingRes.ok) throw new Error("Couldn't finish booking your appointment. Please try again.");
-      const { bookingId, technicianName } = await bookingRes.json();
+      const { bookingId, technicianName, promoSkipped } = await bookingRes.json();
 
-      flow.bookingCreated(bookingId, technicianName ?? null, customerId, Boolean(returningCustomerConfirmed?.hasCardOnFile));
+      flow.bookingCreated(bookingId, technicianName ?? null, customerId, Boolean(returningCustomerConfirmed?.hasCardOnFile), Boolean(promoSkipped));
     } catch (err) {
       trackClarityBookingEvent("booking_submit_failed");
       console.error("Booking submission failed", err);

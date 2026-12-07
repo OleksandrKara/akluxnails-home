@@ -36,6 +36,9 @@ export interface BookingFlowState {
   cancellationAgreed: boolean;
   bookingId: string | null;
   technicianName: string | null;
+  /** True when the server booked this appointment without the promo because the client (or their
+   * network address) already has the once-per-visit-day discount on another appointment. */
+  promoSkipped: boolean;
   customerId: string | null;
   /** Whether this customer already had a card on file at booking time — lets DoneStep skip the
    * "secure your appointment" card prompt entirely for a customer who's already secured. */
@@ -75,6 +78,7 @@ export function useBookingFlow(
     cancellationAgreed: false,
     bookingId: null,
     technicianName: null,
+    promoSkipped: false,
     customerId: null,
     hasCardOnFile: false,
     selectedTechId: initialTechId ?? null,
@@ -196,8 +200,9 @@ export function useBookingFlow(
     technicianName: string | null,
     customerId: string,
     hasCardOnFile: boolean,
+    promoSkipped = false,
   ) {
-    setState((s) => ({ ...s, bookingId, technicianName, customerId, hasCardOnFile, step: "done" }));
+    setState((s) => ({ ...s, bookingId, technicianName, customerId, hasCardOnFile, promoSkipped, step: "done" }));
     trackClarityBookingEvent(
       bookingId.startsWith("four-hand-request-") ? "four_hand_request_submitted" : "booking_completed",
     );
