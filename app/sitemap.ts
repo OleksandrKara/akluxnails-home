@@ -15,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     })),
     { url: `${SITE_URL}/nail-salon-downtown-san-diego`, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${SITE_URL}/russian-manicure-course`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${SITE_URL}/russian-manicure-course`, lastModified: "2026-11-22", changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/careers`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE_URL}/about`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE_URL}/blog`, changeFrequency: "weekly", priority: 0.8 },
