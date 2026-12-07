@@ -171,7 +171,7 @@ function SecureAppointmentCard({
 }
 
 export default function DoneStep({ flow, onClose }: { flow: BookingFlow; onClose: () => void }) {
-  const { selectedServices, slot, technicianName, customerId, hasCardOnFile, contact } = flow.state;
+  const { selectedServices, slot, technicianName, customerId, hasCardOnFile, contact, promoSkipped } = flow.state;
   if (selectedServices.length === 0 || !slot) return null;
 
   const isFourHandsRequest =
@@ -235,6 +235,14 @@ export default function DoneStep({ flow, onClose }: { flow: BookingFlow; onClose
             Download .ics
           </a>
         </div>
+      )}
+
+      {promoSkipped && (
+        <p role="note" className="mt-5 rounded-[var(--radius-lg)] bg-[var(--color-accent-tint-2)] p-4 text-left text-sm text-[var(--color-ink)]">
+          Your appointment is booked. The $10 discount comes off once per visit day and is already on your other
+          appointment, so this one is at the regular price. Next time, add both services to one booking and the
+          discount covers the whole visit.
+        </p>
       )}
 
       <dl className="mt-5 space-y-2 rounded-[var(--radius-lg)] bg-[var(--color-accent-tint-2)] p-4 text-left text-sm">
