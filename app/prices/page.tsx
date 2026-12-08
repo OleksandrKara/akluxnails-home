@@ -3,9 +3,10 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import BookNowButton from "@/components/BookNowButton";
+import { FaqAnswerContent } from "@/components/FAQSection";
 import { getCuratedMenu, type CuratedMenu } from "@/lib/square/catalog";
 import { FOUR_HANDS_DISPLAY_PRICE_CENTS, FOUR_HANDS_REQUEST_ITEM_NAME } from "@/lib/services-config";
-import { FAQS, faqAnswerText } from "@/lib/faq";
+import { FAQS, faqAnswerText, type FaqAnswer } from "@/lib/faq";
 import { GOOGLE_REVIEW_COUNT, GOOGLE_REVIEW_RATING, LOCATION, REVIEWS } from "@/lib/siteData";
 
 const SITE_URL = "https://akluxnails.com";
@@ -84,7 +85,8 @@ export default async function PricesPage() {
   const manicureFrom = fromPrice("Russian Gel-Overlay Manicure");
   const pedicureFrom = fromPrice("Regular Pedicure Gel-Overlay (Dry)");
   const extensionsFrom = fromPrice("Gel Nail Extension");
-  const faq = [
+  // `a` is the plain text for the JSON-LD; `shown` keeps the link clickable on the page.
+  const faq: { q: string; a: string; shown?: FaqAnswer }[] = [
     ...(manicureFrom !== undefined
       ? [
           {
@@ -109,7 +111,7 @@ export default async function PricesPage() {
           },
         ]
       : []),
-    ...FAQS.map((f) => ({ q: f.question, a: faqAnswerText(f.answer, SITE_URL) })),
+    ...FAQS.map((f) => ({ q: f.question, a: faqAnswerText(f.answer, SITE_URL), shown: f.answer })),
   ];
   const faqJsonLd = {
     "@context": "https://schema.org",
@@ -227,7 +229,9 @@ export default async function PricesPage() {
             {faq.map((f) => (
               <div key={f.q} className="py-3">
                 <h3 className="text-base font-medium text-[var(--color-ink)]">{f.q}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-[var(--color-muted)]">{f.a}</p>
+                <p className="mt-1 text-sm leading-relaxed text-[var(--color-muted)]">
+                  <FaqAnswerContent answer={f.shown ?? f.a} />
+                </p>
               </div>
             ))}
           </div>

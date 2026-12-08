@@ -1,5 +1,19 @@
 import Link from "next/link";
-import { FAQS } from "@/lib/faq";
+import { FAQS, type FaqAnswer } from "@/lib/faq";
+
+/** The visible form of an answer (the link as a real link). Also used by /prices. */
+export function FaqAnswerContent({ answer }: { answer: FaqAnswer }) {
+  if (typeof answer === "string") return answer;
+  return (
+    <>
+      {answer.before}
+      <Link href={answer.link.href} className="text-[var(--color-accent)] hover:underline">
+        {answer.link.label}
+      </Link>
+      {answer.after}
+    </>
+  );
+}
 
 /** Questions and answers live in lib/faq.ts (also read by /llms.txt). No FAQPage JSON-LD here on
  * purpose: Google discontinued FAQPage rich results (May 2026), so schema would add markup with
@@ -20,17 +34,7 @@ export default function FAQSection() {
           >
             <p className="font-medium text-[var(--color-ink)]">{item.question}</p>
             <p className="mt-2 text-sm text-[var(--color-muted)]">
-              {typeof item.answer === "string" ? (
-                item.answer
-              ) : (
-                <>
-                  {item.answer.before}
-                  <Link href={item.answer.link.href} className="text-[var(--color-accent)] hover:underline">
-                    {item.answer.link.label}
-                  </Link>
-                  {item.answer.after}
-                </>
-              )}
+              <FaqAnswerContent answer={item.answer} />
             </p>
           </div>
         ))}
