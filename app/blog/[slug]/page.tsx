@@ -8,6 +8,7 @@ import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import BookNowButton from "@/components/BookNowButton";
 import BlogPhotoLightbox from "@/components/BlogPhotoLightbox";
 import BlogHero from "@/components/BlogHero";
+import StickyBookBar from "@/components/StickyBookBar";
 import { getAllPosts, getPostBySlug } from "@/lib/blog";
 import { BUSINESS_NAME } from "@/lib/siteData";
 
@@ -125,6 +126,9 @@ export default async function BlogPostPage({
         </p>
       </main>
       <SiteFooter />
+      {/* Same phone-only booking bar as the homepage; the spacer keeps it off the footer's last line. */}
+      <div aria-hidden="true" className="h-20 sm:hidden" />
+      <StickyBookBar />
     </div>
   );
 }
