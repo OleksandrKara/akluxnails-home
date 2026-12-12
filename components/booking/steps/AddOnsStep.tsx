@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import type { ServicesResponse, WireAddOnGroup, WireServiceItem } from "../types";
 import type { BookingFlow } from "../useBookingFlow";
 import { fetchWithTimeout } from "@/lib/fetchWithTimeout";
+import { promoNudge, type Nudge, type NudgeOption } from "@/lib/promoNudge";
+import PromoMinimumDialog from "../PromoMinimumDialog";
 
 function formatPrice(cents: number): string {
   return `$${(cents / 100).toFixed(0)}`;
@@ -64,6 +66,7 @@ function AddOnRadioGroup({
 export default function AddOnsStep({ flow }: { flow: BookingFlow }) {
   const [data, setData] = useState<ServicesResponse | null>(null);
   const { selectedServices } = flow.state;
+  const [nudge, setNudge] = useState<Nudge | null>(null);
 
   useEffect(() => {
     // A read (GET), safe to retry — see lib/fetchWithTimeout.ts for why every request here is
@@ -96,6 +99,26 @@ export default function AddOnsStep({ flow }: { flow: BookingFlow }) {
 
   if (!data || rows.length === 0) {
     return <p className="text-sm text-[var(--color-muted)]">Loading…</p>;
+  }
+
+  const addOnGroupsFor = (itemId: string) =>
+    (data?.groups ?? []).find((g) => g.services.some((svc) => svc.itemId === itemId))?.addOnGroups ?? [];
+
+  function chooseTime() {
+    const n = promoNudge({
+      promoActive: flow.promoOfferCents > 0,
+      totalCents: flow.totalCents,
+      selected: selectedServices,
+      addOnGroupsFor,
+    });
+    if (n) setNudge(n);
+    else flow.proceedToDateTime();
+  }
+
+  function pickNudgeOption(o: NudgeOption) {
+    for (const pick of o.picks) flow.setServiceAddOn(pick.serviceItemId, pick.groupOptionIds, pick.addOn);
+    setNudge(null);
+    flow.proceedToDateTime();
   }
 
   const totalAddOns = selectedServices.reduce((sum, sel) => sum + sel.addOns.length, 0);
@@ -143,12 +166,27 @@ export default function AddOnsStep({ flow }: { flow: BookingFlow }) {
         </div>
         <button
           type="button"
-          onClick={flow.proceedToDateTime}
+          onClick={chooseTime}
           className="mt-3 w-full rounded-[var(--radius-pill)] bg-[var(--color-accent)] px-6 py-2.5 text-sm font-medium text-white hover:bg-[var(--color-accent-hover)]"
         >
           Choose a time
         </button>
       </div>
+
+      {nudge && (
+        <PromoMinimumDialog
+          nudge={nudge}
+          totalCents={flow.totalCents}
+          offerCents={flow.promoOfferCents}
+          perkName={flow.state.promo?.code === "VIP10" ? "VIP perk" : flow.state.promo?.code === "WINBACK5" ? "Welcome back" : "Rebooking discount"}
+          onPick={pickNudgeOption}
+          onBackToAddOns={() => setNudge(null)}
+          onContinueAnyway={() => {
+            setNudge(null);
+            flow.proceedToDateTime();
+          }}
+        />
+      )}
     </div>
   );
 }

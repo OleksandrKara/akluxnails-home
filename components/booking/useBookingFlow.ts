@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { exclusivityBucketForItem } from "@/lib/services-config";
 import { trackClarityBookingEvent } from "@/lib/clarityBookingEvents";
+import { PROMO_MIN_SUBTOTAL_CENTS } from "@/lib/promoNudge";
 import type {
   BookingStep,
   ContactInfo,
@@ -25,7 +26,6 @@ const PROMO_DISCOUNT_CENTS_BY_CODE: Record<string, number> = {
   // and $99 minimum as REBOOK10 on salaryReview's side, only the booking window differs.
   VIP10: 1000,
 };
-const PROMO_MIN_SUBTOTAL_CENTS = 9900;
 
 export interface BookingFlowState {
   step: BookingStep;
@@ -243,11 +243,14 @@ export function useBookingFlow(
       ? (PROMO_DISCOUNT_CENTS_BY_CODE[state.promo!.code] ?? 0)
       : 0;
   const finalTotalCents = totalCents - promoDiscountCents;
+  // For the "add a design to unlock it" prompt: a live promo, and what it is worth once the order reaches the minimum.
+  const promoOfferCents = !promoExpired && state.promo ? (PROMO_DISCOUNT_CENTS_BY_CODE[state.promo.code] ?? 0) : 0;
 
   return {
     state,
     totalCents,
     promoDiscountCents,
+    promoOfferCents,
     finalTotalCents,
     goTo,
     addService,
