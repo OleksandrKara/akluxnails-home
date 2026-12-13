@@ -1,4 +1,4 @@
-import type { SelectedService, WireAddOnGroup, WireServiceItem } from "@/components/booking/types";
+import type { SelectedService, WireAddOnGroup, WireServiceItem, WireVariation } from "@/components/booking/types";
 
 /** Every rebooking-style promo is "$X off an order of $99 or more" (the real rule is a Square pricing rule; this
  * is only what the booking screen shows). */
@@ -20,10 +20,20 @@ export interface NudgeOption {
   newTotalCents: number;
 }
 
+/** Another service that, added to the order, reaches the minimum: a pedicure for someone booking a manicure and the other way round. */
+export interface NudgeServiceOption {
+  service: WireServiceItem;
+  variation: WireVariation;
+  addedCents: number;
+  newTotalCents: number;
+}
+
 export interface Nudge {
   gapCents: number;
   /** One or two add-ons that take the order to the minimum. Nail art first, then the lowest total. */
   options: NudgeOption[];
+  /** The other half of the visit (feet for hands, hands for feet) at its lowest price, cheapest total first. */
+  serviceOptions: NudgeServiceOption[];
 }
 
 interface Candidate extends NudgePick {
@@ -45,7 +55,12 @@ export function promoNudge(args: {
   totalCents: number;
   selected: SelectedService[];
   addOnGroupsFor: (serviceItemId: string) => WireAddOnGroup[];
+  /** The whole menu, to suggest the other half of a visit. Omit to suggest add-ons only. */
+  services?: WireServiceItem[];
+  /** "hands", "feet" or null, as lib/services-config exclusivityBucketForItem says. */
+  bucketOf?: (serviceName: string) => string | null;
   maxOptions?: number;
+  maxServiceOptions?: number;
 }): Nudge | null {
   const { promoActive, totalCents, selected } = args;
   if (!promoActive || totalCents >= PROMO_MIN_SUBTOTAL_CENTS || selected.length === 0) return null;
@@ -99,5 +114,35 @@ export function promoNudge(args: {
   const hasArt = (o: NudgeOption, groupsOfArt: Set<string>) => o.picks.some((p) => groupsOfArt.has(p.addOn.itemId));
   const artIds = new Set(groups.flat().filter((c) => c.art).map((c) => c.addOn.itemId));
   options.sort((x, y) => Number(hasArt(y, artIds)) - Number(hasArt(x, artIds)) || x.newTotalCents - y.newTotalCents || x.picks.length - y.picks.length);
-  return { gapCents, options: options.slice(0, args.maxOptions ?? 3) };
+  return {
+    gapCents,
+    options: options.slice(0, args.maxOptions ?? 3),
+    serviceOptions: serviceOptions(args, totalCents).slice(0, args.maxServiceOptions ?? 2),
+  };
+}
+
+function cheapest(service: WireServiceItem): WireVariation | null {
+  return service.variations.reduce<WireVariation | null>((min, v) => (!min || v.priceCents < min.priceCents ? v : min), null);
+}
+
+function serviceOptions(
+  args: { selected: SelectedService[]; services?: WireServiceItem[]; bucketOf?: (serviceName: string) => string | null },
+  totalCents: number,
+): NudgeServiceOption[] {
+  if (!args.services || !args.bucketOf) return [];
+  const inCart = new Set(args.selected.map((sel) => args.bucketOf!(sel.service.name)).filter((b): b is string => Boolean(b)));
+  // Only a plain manicure or pedicure visit has an "other half"; anything else (four hands, unknown) gets no suggestion.
+  const missing = ["hands", "feet"].filter((b) => !inCart.has(b));
+  if (inCart.size === 0 || missing.length !== 1) return [];
+  const picked = new Set(args.selected.map((sel) => sel.service.itemId));
+  const out: NudgeServiceOption[] = [];
+  for (const service of args.services) {
+    if (picked.has(service.itemId) || args.bucketOf(service.name) !== missing[0]) continue;
+    const variation = cheapest(service);
+    if (!variation || variation.priceCents <= 0) continue;
+    const newTotalCents = totalCents + variation.priceCents;
+    if (newTotalCents < PROMO_MIN_SUBTOTAL_CENTS) continue;
+    out.push({ service, variation, addedCents: variation.priceCents, newTotalCents });
+  }
+  return out.sort((a, b) => a.newTotalCents - b.newTotalCents);
 }

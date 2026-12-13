@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import type { ServicesResponse, WireAddOnGroup, WireServiceItem } from "../types";
 import type { BookingFlow } from "../useBookingFlow";
 import { fetchWithTimeout } from "@/lib/fetchWithTimeout";
-import { promoNudge, type Nudge, type NudgeOption } from "@/lib/promoNudge";
+import { exclusivityBucketForItem } from "@/lib/services-config";
+import { promoNudge, type Nudge, type NudgeOption, type NudgeServiceOption } from "@/lib/promoNudge";
 import PromoMinimumDialog from "../PromoMinimumDialog";
 
 function formatPrice(cents: number): string {
@@ -67,6 +68,7 @@ export default function AddOnsStep({ flow }: { flow: BookingFlow }) {
   const [data, setData] = useState<ServicesResponse | null>(null);
   const { selectedServices } = flow.state;
   const [nudge, setNudge] = useState<Nudge | null>(null);
+  const [addedNotice, setAddedNotice] = useState<string | null>(null);
 
   useEffect(() => {
     // A read (GET), safe to retry — see lib/fetchWithTimeout.ts for why every request here is
@@ -110,9 +112,17 @@ export default function AddOnsStep({ flow }: { flow: BookingFlow }) {
       totalCents: flow.totalCents,
       selected: selectedServices,
       addOnGroupsFor,
+      services: (data?.groups ?? []).flatMap((g) => g.services),
+      bucketOf: exclusivityBucketForItem,
     });
     if (n) setNudge(n);
     else flow.proceedToDateTime();
+  }
+
+  function pickNudgeService(o: NudgeServiceOption) {
+    flow.addService(o.service, o.variation);
+    setNudge(null);
+    setAddedNotice(`${o.service.name} added. Your order is now ${formatPrice(o.newTotalCents)}, so your ${formatPrice(flow.promoOfferCents)} discount applies.`);
   }
 
   function pickNudgeOption(o: NudgeOption) {
@@ -155,6 +165,12 @@ export default function AddOnsStep({ flow }: { flow: BookingFlow }) {
         ))}
       </div>
 
+      {addedNotice && (
+        <p role="status" className="mt-4 rounded-[var(--radius-lg)] bg-[var(--color-accent-tint-2)] px-4 py-3 text-sm text-[var(--color-ink)]">
+          {addedNotice}
+        </p>
+      )}
+
       <div className="sticky bottom-0 mt-6 -mx-6 border-t border-[var(--color-border)] bg-[var(--color-card)] px-6 py-4 will-change-transform">
         <div className="flex items-center justify-between text-sm">
           <span className="text-[var(--color-muted)]">
@@ -179,7 +195,8 @@ export default function AddOnsStep({ flow }: { flow: BookingFlow }) {
           totalCents={flow.totalCents}
           offerCents={flow.promoOfferCents}
           perkName={flow.state.promo?.code === "VIP10" ? "VIP perk" : flow.state.promo?.code === "WINBACK5" ? "Welcome back" : "Rebooking discount"}
-          onPick={pickNudgeOption}
+          onPickAddOn={pickNudgeOption}
+          onPickService={pickNudgeService}
           onBackToAddOns={() => setNudge(null)}
           onContinueAnyway={() => {
             setNudge(null);
