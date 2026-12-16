@@ -40,21 +40,26 @@ interface WirePromo {
   signature: string;
 }
 
-/** Staff-facing note on the Square Booking for a promo-flagged appointment — the discount itself
- * auto-applies via a Square CatalogPricingRule scoped to a customer group (see
+/** Staff-facing note on the Square Booking for a promo-flagged appointment. The phrase "auto-applies at checkout" is also how
+ * promoVisitDay.ts and salaryReview find promo bookings, keep it in every note. The discount used to come from a Square
+ * CatalogPricingRule scoped to a customer group, which gives the amount once per line item; salaryReview now adds one
+ * order-level discount instead (PromoOrderDiscountService) (see
  * openspec/changes/same-day-rebooking-discount design.md D7 and
  * openspec/changes/lapsed-customer-winback-automation design.md D9); this note exists purely so
  * staff don't ALSO apply the old manual "Same day rebooking discount," which would stack the
  * discounts. */
 const REBOOKING_PROMO_SELLER_NOTES: Record<string, string> = {
   REBOOK10:
-    "🎁 Same-day rebooking promo — the $10 discount auto-applies at checkout (min. $99 order). " +
+    "🎁 Same-day rebooking promo — $10 off the whole order (min. $99). It auto-applies at checkout as ONE discount for the order. " +
+    "If it is missing on an order of $99 or more, add 'Same-Day Rebooking Auto-Discount' once (not per item). " +
     "Do NOT also apply the manual 'Same day rebooking discount' or the customer gets $20 off, not $10.",
   WINBACK5:
-    "🎁 Win-back promo — the $5 discount auto-applies at checkout (min. $99 order). " +
+    "🎁 Win-back promo — $5 off the whole order (min. $99). It auto-applies at checkout as ONE discount for the order. " +
+    "If it is missing on an order of $99 or more, add the win-back discount once (not per item). " +
     "Do NOT also apply the manual 'Same day rebooking discount' on top of it.",
   VIP10:
-    "🎁 VIP rebooking perk (in-salon card, booked same day) — the $10 discount auto-applies at checkout (min. $99 order). " +
+    "🎁 VIP rebooking perk (in-salon card, booked same day) — $10 off the whole order (min. $99). It auto-applies at checkout as ONE discount for the order. " +
+    "If it is missing on an order of $99 or more, add 'Same-Day Rebooking Auto-Discount' once (not per item). " +
     "Do NOT also apply the manual 'Same day rebooking discount' or the customer gets $20 off, not $10.",
   // Not a dollar-off-the-total discount (no matching entry in PROMO_DISCOUNT_CENTS_BY_CODE / no
   // Square customer-group pricing rule) — this note is the whole mechanism, since the free design
