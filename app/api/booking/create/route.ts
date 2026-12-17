@@ -50,16 +50,16 @@ interface WirePromo {
  * discounts. */
 const REBOOKING_PROMO_SELLER_NOTES: Record<string, string> = {
   REBOOK10:
-    "🎁 Same-day rebooking promo — $10 off the whole order (min. $99). It auto-applies at checkout as ONE discount for the order. " +
-    "If it is missing on an order of $99 or more, add 'Same-Day Rebooking Auto-Discount' once (not per item). " +
+    "🎁 Same-day rebooking promo — $10 off once per client per day (min. $99): it covers all of the client's appointments and tickets that day, manicure, pedicure and add-ons together. It auto-applies at checkout as ONE discount. " +
+    "If it is missing on an order of $99 or more, add 'Same-Day Rebooking Auto-Discount' once (not per item, and not again on the client's other ticket that day). " +
     "Do NOT also apply the manual 'Same day rebooking discount' or the customer gets $20 off, not $10.",
   WINBACK5:
-    "🎁 Win-back promo — $5 off the whole order (min. $99). It auto-applies at checkout as ONE discount for the order. " +
+    "🎁 Win-back promo — $5 off once per client per day (min. $99), for all of the client's appointments and tickets that day together. It auto-applies at checkout as ONE discount. " +
     "If it is missing on an order of $99 or more, add the win-back discount once (not per item). " +
     "Do NOT also apply the manual 'Same day rebooking discount' on top of it.",
   VIP10:
-    "🎁 VIP rebooking perk (in-salon card, booked same day) — $10 off the whole order (min. $99). It auto-applies at checkout as ONE discount for the order. " +
-    "If it is missing on an order of $99 or more, add 'Same-Day Rebooking Auto-Discount' once (not per item). " +
+    "🎁 VIP rebooking perk (in-salon card, booked same day) — $10 off once per client per day (min. $99): it covers all of the client's appointments and tickets that day, manicure, pedicure and add-ons together. It auto-applies at checkout as ONE discount. " +
+    "If it is missing on an order of $99 or more, add 'Same-Day Rebooking Auto-Discount' once (not per item, and not again on the client's other ticket that day). " +
     "Do NOT also apply the manual 'Same day rebooking discount' or the customer gets $20 off, not $10.",
   // Not a dollar-off-the-total discount (no matching entry in PROMO_DISCOUNT_CENTS_BY_CODE / no
   // Square customer-group pricing rule) — this note is the whole mechanism, since the free design
