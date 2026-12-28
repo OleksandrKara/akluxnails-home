@@ -72,10 +72,10 @@ export default async function ServicesPreviewV4() {
           const preselection = { service: wireService, variation: wireVariation };
           const photo = SERVICE_PHOTOS[service.name];
           return (
-            <FadeUp key={service.itemId} delayMs={i * 80}>
+            <FadeUp key={service.itemId} delayMs={i * 80} className="hs-top">
               <BookNowButton
                 preselection={preselection}
-                className="hd-cap-in group flex h-full w-full flex-col items-start overflow-hidden rounded-[var(--radius-xl)] bg-[var(--color-card)] text-left ring-1 ring-[var(--color-border)] transition hover:-translate-y-1 hover:shadow-xl"
+                className="group flex h-full w-full flex-col items-start overflow-hidden rounded-[var(--radius-xl)] bg-[var(--color-card)] text-left ring-1 ring-[var(--color-border)] transition hover:-translate-y-1 hover:shadow-xl"
               >
                 {photo && (
                   <span className="relative block h-40 w-full overflow-hidden">
