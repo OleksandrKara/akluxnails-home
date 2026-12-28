@@ -72,7 +72,7 @@ export default function HeroV4({
         <p className="mt-6 max-w-md text-base leading-relaxed text-white/80 sm:text-lg">{V4_SUBHEAD}</p>
 
         <div className="mt-9 flex flex-wrap items-center gap-3">
-          <BookNowButton className="inline-block rounded-full bg-[var(--color-accent)] px-8 py-4 text-xs font-bold tracking-[0.14em] text-[var(--color-ink)] uppercase transition hover:-translate-y-0.5 hover:bg-[var(--color-accent-hover)]">
+          <BookNowButton className="hd-cap inline-block rounded-full bg-[var(--color-accent)] px-8 py-4 text-xs font-bold tracking-[0.14em] text-[var(--color-ink)] uppercase transition hover:-translate-y-0.5 hover:bg-[var(--color-accent-hover)]">
             Book Your Appointment
           </BookNowButton>
           <a
