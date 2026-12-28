@@ -9,7 +9,7 @@ export default function FinalCtaV4() {
           Your Appointment Is One Tap Away
         </h2>
         <div className="mt-8">
-          <BookNowButton className="inline-block rounded-[var(--radius-pill)] bg-[var(--color-accent)] px-9 py-4 text-base font-medium text-white transition hover:-translate-y-0.5 hover:bg-[var(--color-accent-hover)]">
+          <BookNowButton className="hd-cap inline-block rounded-[var(--radius-pill)] bg-[var(--color-accent)] px-9 py-4 text-base font-medium text-white transition hover:-translate-y-0.5 hover:bg-[var(--color-accent-hover)]">
             Book Russian Manicure
           </BookNowButton>
         </div>

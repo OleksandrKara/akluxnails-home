@@ -75,7 +75,7 @@ export default async function ServicesPreviewV4() {
             <FadeUp key={service.itemId} delayMs={i * 80}>
               <BookNowButton
                 preselection={preselection}
-                className="group flex h-full w-full flex-col items-start overflow-hidden rounded-[var(--radius-xl)] bg-[var(--color-card)] text-left ring-1 ring-[var(--color-border)] transition hover:-translate-y-1 hover:shadow-xl"
+                className="hd-cap-in group flex h-full w-full flex-col items-start overflow-hidden rounded-[var(--radius-xl)] bg-[var(--color-card)] text-left ring-1 ring-[var(--color-border)] transition hover:-translate-y-1 hover:shadow-xl"
               >
                 {photo && (
                   <span className="relative block h-40 w-full overflow-hidden">
