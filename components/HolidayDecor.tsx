@@ -1,4 +1,4 @@
-// A little New Year mood: a string of lights along the top edge and a few slow snowflakes. Static markup that stays hidden until the
+// A little New Year mood: a string of lights along the top edge and slow snowflakes, every third one a crystal. Static markup that stays hidden until the
 // tiny script in <head> (see HOLIDAY_HEAD_SCRIPT) marks the page with data-holiday, which it only does from Dec 15 to Jan 6 (Los Angeles
 // time). After that the markup is still in the HTML but display:none, so nothing shows and nothing is drawn. Decoration only: it
 // never takes a click, sits under dialogs, and is off for people who prefer less motion.
@@ -12,11 +12,11 @@ export default function HolidayDecor() {
       {Array.from({ length: FLAKES }, (_, i) => (
         <span
           key={i}
-          className="hd-flake"
+          className={i % 3 === 0 ? "hd-flake hd-crystal" : "hd-flake"}
           style={{
             left: `${(i * 37 + 11) % 100}%`,
-            width: `${3 + (i % 4) * 2}px`,
-            height: `${3 + (i % 4) * 2}px`,
+            width: `${i % 3 === 0 ? 14 + (i % 4) * 3 : 3 + (i % 4) * 2}px`,
+            height: `${i % 3 === 0 ? 14 + (i % 4) * 3 : 3 + (i % 4) * 2}px`,
             animationDuration: `${12 + (i % 7) * 2.4}s`,
             animationDelay: `-${(i * 1.9) % 17}s`,
             ["--dx" as string]: `${((i % 5) - 2) * 16}px`,

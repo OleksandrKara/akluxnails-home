@@ -3,7 +3,7 @@ import { BUSINESS_NAME, PRESS_MENTIONS } from "@/lib/siteData";
 
 export default function Footer() {
   return (
-    <footer className="hd-bank mt-auto border-t border-[var(--color-border)] bg-[var(--color-card)]">
+    <footer className="hs-bank mt-auto border-t border-[var(--color-border)] bg-[var(--color-card)]">
       <div className="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-8 text-sm text-[var(--color-muted-2)] sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span>© {new Date().getFullYear()} {BUSINESS_NAME}. All rights reserved.</span>
