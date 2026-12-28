@@ -189,3 +189,20 @@ img {
 }
 .ak-chat-teaser { animation: ak-chat-teaser-in 0.35s ease-out both; transform-origin: bottom right; }
 @media (prefers-reduced-motion: reduce) { .ak-chat-teaser { animation: none; } }
+
+/* New Year decoration (HolidayDecor), temporary: only while <html data-holiday> is set by the head script, Dec 15 to Jan 6. */
+.hd-decor { display: none; }
+html[data-holiday] .hd-decor { display: block; position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 45; contain: layout paint style; }
+.hd-lights { position: absolute; top: 0; left: 0; right: 0; height: 20px; background-repeat: repeat-x; background-size: 64px 20px; }
+.hd-lights-a { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='20' viewBox='0 0 64 20'%3E%3Cpath d='M0 3 Q32 13 64 3' fill='none' stroke='%23587a58' stroke-width='1.2'/%3E%3Ccircle cx='10' cy='7.4' r='3.2' fill='%23e0463c'/%3E%3Ccircle cx='32' cy='9.6' r='3.2' fill='%23f2b632'/%3E%3Ccircle cx='54' cy='7.4' r='3.2' fill='%233fa66a'/%3E%3C/svg%3E"); animation: hd-twinkle 3.2s ease-in-out infinite alternate; }
+.hd-lights-b { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='20' viewBox='0 0 64 20'%3E%3Cpath d='M0 3 Q32 13 64 3' fill='none' stroke='%23587a58' stroke-width='1.2'/%3E%3Ccircle cx='10' cy='7.4' r='3.2' fill='%23f2b632'/%3E%3Ccircle cx='32' cy='9.6' r='3.2' fill='%233b82c4'/%3E%3Ccircle cx='54' cy='7.4' r='3.2' fill='%23e0463c'/%3E%3C/svg%3E"); animation: hd-twinkle 3.2s ease-in-out infinite alternate-reverse; }
+.hd-flake { position: absolute; top: -12px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ffffff 0%, #eaf2fb 60%, #cfdcec 100%); box-shadow: 0 0 0 0.5px rgba(150, 170, 200, 0.55), 0 0 3px rgba(255, 255, 255, 0.9); opacity: 0.85; animation: hd-fall linear infinite; will-change: transform; }
+@media (max-width: 639px) { .hd-flake:nth-child(n + 12) { display: none; } }
+@keyframes hd-fall { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(var(--dx, 0px), 105vh, 0); } }
+@keyframes hd-twinkle { from { opacity: 1; } to { opacity: 0.3; } }
+@media (prefers-reduced-motion: reduce) { .hd-flake { display: none; } .hd-lights-a, .hd-lights-b { animation: none; } .hd-lights-b { opacity: 0; } }
+@media print { .hd-decor { display: none !important; } }
+
+/* One-line price notice (PriceUpNote), temporary: shown only while <html data-priceup> is set by the head script, that is until the end of Dec 31. */
+.pn { display: none; }
+html[data-priceup] .pn { display: inline-flex; }

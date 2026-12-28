@@ -10,6 +10,7 @@ import ReviewBadge from "@/components/ReviewBadge";
 import { getLocalBusinessJsonLd } from "@/lib/siteData";
 import { getClarityProjectId } from "@/lib/clarityConfig";
 import "./globals.css";
+import HolidayDecor, { HOLIDAY_HEAD_SCRIPT } from "@/components/HolidayDecor";
 
 // preload: false on both — found live 2026-09-07 diagnosing a mobile LCP regression: these two
 // are the :root (non-V4) heading/body fonts, actually rendered only on /blog, /terms and
@@ -105,13 +106,15 @@ export default async function RootLayout({
     <html
       lang="en"
       className={`${playfair.variable} ${jost.variable} ${fraunces.variable} ${manrope.variable} antialiased`}
+      suppressHydrationWarning
     >
-      {gaMeasurementId && (
-        <head>
-          <GoogleTagsHead ga4Id={gaMeasurementId} />
-        </head>
-      )}
+      <head>
+        {/* Marks the page during the New Year window only (Dec 15 to Jan 6) and, for the price note, until the end of Dec 31; see HolidayDecor. */}
+        <script dangerouslySetInnerHTML={{ __html: HOLIDAY_HEAD_SCRIPT }} />
+        {gaMeasurementId && <GoogleTagsHead ga4Id={gaMeasurementId} />}
+      </head>
       <body className="min-h-screen flex flex-col">
+        <HolidayDecor />
         {/* NailSalon structured data — real, visible facts only (name/address/phone/hours are
             all rendered on the page; sameAs is the business's real public Instagram). No
             review/aggregateRating markup — see getLocalBusinessJsonLd's own comment for why. */}

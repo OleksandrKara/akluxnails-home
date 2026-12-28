@@ -3,6 +3,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import BookNowButton from "@/components/BookNowButton";
+import PriceUpNote from "@/components/PriceUpNote";
 import { FaqAnswerContent } from "@/components/FAQSection";
 import { getCuratedMenu, type CuratedMenu } from "@/lib/square/catalog";
 import { FOUR_HANDS_DISPLAY_PRICE_CENTS, FOUR_HANDS_REQUEST_ITEM_NAME } from "@/lib/services-config";
@@ -131,6 +132,7 @@ export default async function PricesPage() {
         <h1 className="text-3xl leading-tight text-[var(--color-ink)] sm:text-4xl" style={{ fontFamily: "var(--font-heading)" }}>
           Prices
         </h1>
+        <PriceUpNote />
         <p className="mt-3 text-base text-[var(--color-muted)]">
           Current prices at AK.LUX.NAILS, {LOCATION.address}. Gel only, no acrylic on any service.
           Manicures, pedicures, and extensions come with our 14-day guarantee{" "}
