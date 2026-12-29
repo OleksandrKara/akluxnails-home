@@ -62,10 +62,12 @@ export interface Review {
 }
 
 // Real Google reviews, copied verbatim from the business's Google profile (owner-provided
-// screenshots, 2026-09-29), in the owner's chosen display order. Replaced placeholder testimonials that were not real
-// reviews (a real FTC/Google-policy risk). Only add reviews that actually exist on Google, with
-// their real text; don't edit wording, and don't add review/aggregateRating schema for these
-// (Google doesn't credit self-published reviews, see getLocalBusinessJsonLd below).
+// screenshots, 2026-09-29), in the owner's chosen display order. Replaced placeholder testimonials
+// that were not real reviews (a real FTC/Google-policy risk). Only add reviews that actually exist
+// on Google, with their real text; don't edit wording, and don't add review/aggregateRating schema
+// for these (Google doesn't credit self-published reviews, see getLocalBusinessJsonLd below).
+// 2026-12-29: two reviews praising a technician who has left were swapped for two other verbatim
+// Google reviews (DataForSEO pull of 2026-11-29).
 export const REVIEWS: Review[] = [
   {
     name: "Melis Yurdakul",
@@ -80,15 +82,14 @@ export const REVIEWS: Review[] = [
     text: "Clean, nice Salon. Friendly staff (I enjoy no talking). My nails looks great",
   },
   {
-    name: "Svetlana Fadeeva",
-    profileImage: "/images/reviews/svetlana-fadeeva.jpg",
-    date: "September 13, 2026",
-    text: "Lesya is absolutely wonderful! She's so sweet and professional. Her technique is incredibly clean and precise, and she pays attention to every little detail. If you're looking for a true Russian manicure, this is it! It is Russian manicure at its best. My nails came out absolutely beautiful!",
+    name: "Philicia Phillips",
+    date: "November 24, 2026",
+    text: "I’ve been going here for over a year and Bayan is the best nail tech for Russian manicure in San Diego. Highly recommend 10 out of 10. The other staffs are amazing too. Place is clean, warm, and welcoming.",
   },
   {
-    name: "Estacy",
-    date: "September 11, 2026",
-    text: "First Russian manicure and it was amazing! Lesya did such a great job getting every little cuticle and making sure all of my nails were the shape and length I wanted. I can't wait to go back and get a pedicure!!",
+    name: "Cheyenne Edwards",
+    date: "September 21, 2026",
+    text: "This Russian pedicure did not disappoint. It was dreamy. My toes have never looked or felt better!",
   },
   {
     name: "Gemaine Lockett",
