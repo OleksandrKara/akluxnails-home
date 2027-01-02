@@ -28,4 +28,4 @@ export default function HolidayDecor() {
 }
 
 /** Runs before the first paint. Marks <html> during the holiday window (and, for the price note, until the end of Dec 31). */
-export const HOLIDAY_HEAD_SCRIPT = `(function(){try{var o={};new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()).forEach(function(p){o[p.type]=+p.value});var y=o.year,m=o.month,d=o.day,e=document.documentElement;if((y===2026&&m===12&&d>=15)||(y===2027&&m===1&&d<=6))e.setAttribute('data-holiday','1');if(y===2026&&m===12)e.setAttribute('data-priceup','1')}catch(x){}})();`;
+export const HOLIDAY_HEAD_SCRIPT = `(function(){try{var o={};new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()).forEach(function(p){o[p.type]=+p.value});var y=o.year,m=o.month,d=o.day,e=document.documentElement;if((y===2026&&m===12&&d>=15)||(y===2027&&m===1&&d<=6))e.setAttribute('data-holiday','1')}catch(x){}})();`;

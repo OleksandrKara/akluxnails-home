@@ -1,6 +1,5 @@
 import Image from "next/image";
 import BookNowButton from "../BookNowButton";
-import PriceUpNote from "../PriceUpNote";
 import {
   V4_HEADLINE_LINE_1,
   V4_HEADLINE_EMPHASIS,
@@ -82,7 +81,6 @@ export default function HeroV4({
             View Services
           </a>
         </div>
-        <PriceUpNote tone="dark" />
 
         <div className="mt-8 flex items-center gap-3 text-[11px] font-bold tracking-[0.1em] text-white/70 uppercase">
           <span className="h-px w-8 bg-white/40" />

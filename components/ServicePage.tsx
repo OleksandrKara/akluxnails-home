@@ -1,5 +1,4 @@
 import Link from "next/link";
-import PriceUpNote from "@/components/PriceUpNote";
 import { connection } from "next/server";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 import BookNowButton from "@/components/BookNowButton";
@@ -118,7 +117,6 @@ export default async function ServicePage({ config }: { config: ServicePageConfi
             <h1 className="text-3xl leading-tight text-[var(--color-ink)] sm:text-4xl" style={{ fontFamily: "var(--font-heading)" }}>
               {config.h1}
             </h1>
-            <PriceUpNote />
             {config.intro.map((p) => (
               <p key={p} className="mt-4 text-base leading-relaxed text-[var(--color-muted)]">
                 {p}
