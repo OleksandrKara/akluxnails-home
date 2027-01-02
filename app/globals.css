@@ -203,10 +203,6 @@ html[data-holiday] .hd-decor { display: block; position: fixed; inset: 0; pointe
 @media (prefers-reduced-motion: reduce) { .hd-flake { display: none; } .hd-lights-a, .hd-lights-b { animation: none; } .hd-lights-b { opacity: 0; } }
 @media print { .hd-decor { display: none !important; } }
 
-/* One-line price notice (PriceUpNote), temporary: shown only while <html data-priceup> is set by the head script, that is until the end of Dec 31. */
-.pn { display: none; }
-html[data-priceup] .pn { display: inline-flex; }
-
 /* Snow decoration (HolidayDecor, hs-* classes), temporary: every rule is scoped to html[data-holiday], which a head script sets only
    from Dec 15 to Jan 6 (Los Angeles). All of it is drawn with pseudo-elements: no clicks, no layout space, hidden in print. */
 html[data-holiday] .hs-hero .btn-accent, html[data-holiday] .hs-cap, html[data-holiday] .hs-top, html[data-holiday] .hs-bank, html[data-holiday] .hs-bank-alt { position: relative; }
